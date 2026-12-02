@@ -23,6 +23,7 @@ const items: Trajectory['items'] = [
     name: 'Computer Vision and Engineering Center (NUVEN)',
     position: 'Backend Developer',
     startDate: '2025-07',
+    endDate: '2025-09',
     summary:
       'Developed APIs for a platform that collected posts from three social networks and predicted their potential to go viral. I worked on the collection and processing services and on predicting post virality.',
     techStack: [

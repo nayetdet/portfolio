@@ -23,6 +23,7 @@ const items: Trajectory['items'] = [
     name: 'Núcleo de Visão Computacional e Engenharia (NUVEN)',
     position: 'Desenvolvedor Backend',
     startDate: '2025-07',
+    endDate: '2025-09',
     summary:
       'Desenvolvimento de APIs para uma plataforma que coletava publicações de três redes sociais e previa seu potencial de viralização. Atuei nos serviços de coleta e processamento e na predição da viralidade dos posts.',
     techStack: [
