@@ -8,7 +8,7 @@ const items: Trajectory['items'] = [
     position: 'Desenvolvedor Full Stack',
     startDate: '2026-05',
     summary:
-      'Desenvolvimento de um PaaS institucional para gerenciar projetos, ambientes e deploys. Atuei na automação do provisionamento de aplicações e bancos de dados e na implementação do controle de acesso por projeto.',
+      'Atuo em engenharia de plataforma e DevOps no desenvolvimento de um PaaS institucional que automatiza provisionamento e deploy de aplicações e bancos de dados em MicroVMs, integrado ao GitHub e ao Coolify.',
     techStack: [
       techStacks.typescript,
       techStacks.elysia,
@@ -21,17 +21,18 @@ const items: Trajectory['items'] = [
   },
   {
     name: 'Núcleo de Visão Computacional e Engenharia (NUVEN)',
-    position: 'Desenvolvedor Backend',
+    position: 'Desenvolvedor Backend com foco em Dados',
     startDate: '2025-07',
-    endDate: '2025-09',
+    endDate: '2026-09',
     summary:
-      'Desenvolvimento de APIs para uma plataforma que coletava publicações de três redes sociais e previa seu potencial de viralização. Atuei nos serviços de coleta e processamento e na predição da viralidade dos posts.',
+      'Atuei no backend de uma plataforma de inteligência para redes sociais, desenvolvendo a ingestão e sincronização de publicações de diferentes fontes, classificação e processamento de eventos com Kafka. Também contribuí para build e deploy com Docker Compose e GitHub Actions em múltiplos ambientes.',
     techStack: [
       techStacks.python,
       techStacks.fastApi,
       techStacks.mongodb,
       techStacks.kafka,
       techStacks.docker,
+      techStacks.githubActions,
     ],
   },
   {

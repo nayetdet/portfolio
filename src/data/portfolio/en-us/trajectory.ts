@@ -8,7 +8,7 @@ const items: Trajectory['items'] = [
     position: 'Full Stack Developer',
     startDate: '2026-05',
     summary:
-      'Developed an institutional PaaS for managing projects, environments, and deployments. I automated application and database provisioning and implemented project-level access control.',
+      'Working on platform engineering and DevOps for an institutional PaaS that automates application and database provisioning and deployment on MicroVMs, integrated with GitHub and Coolify.',
     techStack: [
       techStacks.typescript,
       techStacks.elysia,
@@ -21,17 +21,18 @@ const items: Trajectory['items'] = [
   },
   {
     name: 'Computer Vision and Engineering Center (NUVEN)',
-    position: 'Backend Developer',
+    position: 'Backend Developer focused on Data',
     startDate: '2025-07',
-    endDate: '2025-09',
+    endDate: '2026-09',
     summary:
-      'Developed APIs for a platform that collected posts from three social networks and predicted their potential to go viral. I worked on the collection and processing services and on predicting post virality.',
+      'Worked on the backend of a social-media intelligence platform, building ingestion and synchronization for posts from multiple sources, classification, and Kafka event processing. I also contributed to builds and deployments with Docker Compose and GitHub Actions across multiple environments.',
     techStack: [
       techStacks.python,
       techStacks.fastApi,
       techStacks.mongodb,
       techStacks.kafka,
       techStacks.docker,
+      techStacks.githubActions,
     ],
   },
   {
