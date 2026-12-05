@@ -75,17 +75,17 @@ export const Timeline = ({
       }
 
       gsap.set(line, { scaleY: 0, transformOrigin: 'top' });
+      const setLineScale = gsap.quickSetter(line, 'scaleY');
+      let lineProgress = 0;
       ScrollTrigger.create({
         trigger: root,
         start: 'top 78%',
         end: 'bottom 78%',
         onUpdate: ({ progress }) => {
-          gsap.set(line, {
-            scaleY: Math.max(
-              Number(gsap.getProperty(line, 'scaleY')),
-              progress,
-            ),
-          });
+          if (progress > lineProgress) {
+            lineProgress = progress;
+            setLineScale(progress);
+          }
         },
       });
     }, root);

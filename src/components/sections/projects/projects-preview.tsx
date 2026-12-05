@@ -33,7 +33,7 @@ export const ProjectsPreview = ({
     setContentHeight(content.scrollHeight);
 
     return (): void => observer.disconnect();
-  }, []);
+  }, [children]);
 
   return (
     <div

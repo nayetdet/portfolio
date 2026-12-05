@@ -15,6 +15,7 @@ export const ProjectsSection = (): ReactElement => {
   const { t } = useTranslation();
   const { items }: Projects = usePortfolio('projects');
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const [hasExpanded, setHasExpanded] = useState<boolean>(false);
   const projectsRef = useRef<HTMLDivElement>(null);
   const showMoreScrollPosition = useRef<number>(0);
 
@@ -48,16 +49,21 @@ export const ProjectsSection = (): ReactElement => {
           <div className="relative mt-[clamp(1rem,1.5vw,1.5rem)]">
             <ProjectsPreview isExpanded={isExpanded}>
               <div className="grid grid-cols-1 gap-[clamp(2rem,4vw,4rem)] md:grid-cols-2">
-                {items.slice(INITIAL_PROJECT_COUNT).map((project: Project) => (
-                  <ProjectCard
-                    key={project.name}
-                    images={project.images}
-                    title={project.name}
-                    description={project.description}
-                    tags={project.techStack}
-                    siteUrl={project.website}
-                  />
-                ))}
+                {items
+                  .slice(
+                    INITIAL_PROJECT_COUNT,
+                    hasExpanded ? undefined : INITIAL_PROJECT_COUNT + 2,
+                  )
+                  .map((project: Project) => (
+                    <ProjectCard
+                      key={project.name}
+                      images={project.images}
+                      title={project.name}
+                      description={project.description}
+                      tags={project.techStack}
+                      siteUrl={project.website}
+                    />
+                  ))}
               </div>
             </ProjectsPreview>
             {!isExpanded && (
@@ -70,6 +76,7 @@ export const ProjectsSection = (): ReactElement => {
                       'center center',
                       true,
                     ) ?? window.scrollY;
+                  setHasExpanded(true);
                   setIsExpanded(true);
                 }}
                 className="absolute inset-x-0 bottom-4 mx-auto cursor-pointer text-base/tight font-semibold tracking-[-0.005em] text-[#404040] underline decoration-[#a3a3a3] underline-offset-4 transition-colors hover:text-[#191919] sm:bottom-5 dark:text-gray-300 dark:decoration-[#525252] dark:hover:text-white"

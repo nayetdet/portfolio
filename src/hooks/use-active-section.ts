@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   sections,
   type Section,
@@ -12,13 +12,13 @@ export interface UseActiveSectionReturn {
 }
 
 export const useActiveSection = (): UseActiveSectionReturn => {
-  const frameId = useRef<number>(0);
   const [activeSection, setActiveSection] = useState<UseActiveSectionReturn>({
     activeSectionId: sections.home.id,
     activeTargetId: sections.home.id,
   });
 
   useEffect((): (() => void) => {
+    let timer: number | undefined;
     const updateActiveSection = (): void => {
       const section: Section =
         (Object.values(sections) as Section[]).findLast(
@@ -28,15 +28,15 @@ export const useActiveSection = (): UseActiveSectionReturn => {
             window.innerHeight * 0.35,
         ) ?? (sections.home as Section);
 
-      setActiveSection((current: UseActiveSectionReturn) => {
-        const activeTargetId =
-          Object.values(section.subsections ?? {}).findLast(
-            ({ id }) =>
-              (document.getElementById(id)?.getBoundingClientRect().top ??
-                Infinity) <=
-              window.innerHeight * 0.35,
-          )?.id ?? section.id;
+      const activeTargetId =
+        Object.values(section.subsections ?? {}).findLast(
+          ({ id }) =>
+            (document.getElementById(id)?.getBoundingClientRect().top ??
+              Infinity) <=
+            window.innerHeight * 0.35,
+        )?.id ?? section.id;
 
+      setActiveSection((current: UseActiveSectionReturn) => {
         return current.activeSectionId === section.id &&
           current.activeTargetId === activeTargetId
           ? current
@@ -45,11 +45,11 @@ export const useActiveSection = (): UseActiveSectionReturn => {
     };
 
     const handleViewportChange = (): void => {
-      if (frameId.current === 0) {
-        frameId.current = window.requestAnimationFrame(() => {
-          frameId.current = 0;
+      if (timer === undefined) {
+        timer = window.setTimeout(() => {
+          timer = undefined;
           updateActiveSection();
-        });
+        }, 80);
       }
     };
 
@@ -58,7 +58,7 @@ export const useActiveSection = (): UseActiveSectionReturn => {
     window.addEventListener('resize', handleViewportChange);
 
     return (): void => {
-      window.cancelAnimationFrame(frameId.current);
+      window.clearTimeout(timer);
       window.removeEventListener('scroll', handleViewportChange);
       window.removeEventListener('resize', handleViewportChange);
     };

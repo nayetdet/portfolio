@@ -29,7 +29,7 @@ export const App = (): ReactElement => {
       <Navbar />
       <div id="smooth-wrapper">
         <div id="smooth-content">
-          <HeroSection />
+          <HeroSection backgroundActive={!loading.isLoading} />
           <main>
             {content.sections.map((Section, index) => (
               <Suspense key={index} fallback={null}>

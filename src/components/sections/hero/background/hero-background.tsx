@@ -3,10 +3,12 @@ import { LineWaves } from '@/components/ui/line-waves';
 
 interface HeroBackgroundProps {
   isDarkTheme: boolean;
+  isActive: boolean;
 }
 
 export const HeroBackground = ({
   isDarkTheme,
+  isActive,
 }: HeroBackgroundProps): ReactElement => {
   return (
     <div className="absolute inset-0 z-0 overflow-hidden">
@@ -20,6 +22,7 @@ export const HeroBackground = ({
         opacity={isDarkTheme ? 0.8 : 0.75}
         baseIntensity={isDarkTheme ? 0.82 : 0.34}
         speed={0.16}
+        isActive={isActive}
       />
       {isDarkTheme ? (
         <div

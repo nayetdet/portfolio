@@ -39,20 +39,22 @@ export const useScrollReveal = (
           stagger,
           y: 0,
           scale: 1,
-          clearProps: 'opacity,transform,visibility',
+          clearProps: 'opacity,transform,visibility,transition',
         });
         observer.disconnect();
       },
       { rootMargin: '0px 0px -12%' },
     );
 
-    gsap.set(elements, { autoAlpha: 0, scale, y });
+    gsap.set(elements, { autoAlpha: 0, scale, y, transition: 'none' });
     observer.observe(root);
 
     return (): void => {
       observer.disconnect();
       gsap.killTweensOf(elements);
-      gsap.set(elements, { clearProps: 'transform,opacity,visibility' });
+      gsap.set(elements, {
+        clearProps: 'transform,opacity,visibility,transition',
+      });
     };
   }, [scale, scope, selector, stagger, y]);
 };

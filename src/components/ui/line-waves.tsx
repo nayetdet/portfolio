@@ -19,6 +19,7 @@ interface LineWavesProps {
   speed?: number;
   intro?: boolean;
   isIntroActive?: boolean;
+  isActive?: boolean;
   onReady?: (isReady: boolean) => void;
   className?: string;
   style?: CSSProperties;
@@ -59,6 +60,7 @@ export const LineWaves = ({
   speed = 0.22,
   intro = false,
   isIntroActive = true,
+  isActive = true,
   onReady,
   className,
   style,
@@ -66,6 +68,9 @@ export const LineWaves = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect((): (() => void) | undefined => {
+    if (!isActive) {
+      return undefined;
+    }
     const canvas: HTMLCanvasElement | null = canvasRef.current;
     const container: HTMLElement | null = canvas?.parentElement ?? null;
 
@@ -90,7 +95,7 @@ export const LineWaves = ({
     let frame: number = 0;
     let startedAt: number | undefined;
     const introStartedAt: number = performance.now();
-    let isVisible: boolean = true;
+    let isVisible: boolean = false;
     let isDocumentVisible: boolean = !document.hidden;
     let lastDrawAt: number | undefined;
     let hasCanvasSize: boolean = false;
@@ -102,7 +107,7 @@ export const LineWaves = ({
     let waveSinB: Float64Array = new Float64Array();
     let waveCosB: Float64Array = new Float64Array();
 
-    const resize = (): void => {
+    const resize = (): boolean => {
       const bounds: DOMRect = container.getBoundingClientRect();
       const pixelRatio: number = Math.min(
         window.devicePixelRatio || 1,
@@ -119,7 +124,7 @@ export const LineWaves = ({
         canvas.width === canvasWidth &&
         canvas.height === canvasHeight
       ) {
-        return;
+        return false;
       }
 
       const pointCount: number = Math.floor((width + 80) / 5) + 1;
@@ -146,6 +151,7 @@ export const LineWaves = ({
       canvas.height = canvasHeight;
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
       hasCanvasSize = true;
+      return true;
     };
 
     const draw = (time: number): void => {
@@ -165,6 +171,7 @@ export const LineWaves = ({
             : 0;
 
       const spacing: number = height / (lineCount - 1);
+      const shimmerCenter: number = Math.sin(elapsed * 0.55) * 0.16;
       for (let point = 0; point < sharedWave.length; point += 1) {
         const horizontal: number = horizontalPositions[point]!;
         sharedWave[point] = Math.sin(horizontal * 3.2 + elapsed * 0.7) * 13;
@@ -182,7 +189,7 @@ export const LineWaves = ({
         const progress: number = index / (lineCount - 1);
         const center: number = (progress - 0.5) * 2;
         const shimmer: number = Math.exp(
-          -Math.pow(center - Math.sin(elapsed * 0.55) * 0.16, 2) * 11,
+          -Math.pow(center - shimmerCenter, 2) * 11,
         );
 
         const shimmerOpacity: number = shimmer * shimmerIntensity;
@@ -303,15 +310,16 @@ export const LineWaves = ({
     };
 
     const resizeObserver: ResizeObserver = new ResizeObserver((): void => {
-      resize();
-      restart();
+      if (resize() && isVisible && isDocumentVisible) {
+        restart();
+      }
     });
 
     const visibilityObserver: IntersectionObserver = new IntersectionObserver(
       ([entry]: IntersectionObserverEntry[]): void => {
         isVisible = entry?.isIntersecting ?? false;
 
-        if (isVisible) {
+        if (isVisible && isDocumentVisible) {
           restart();
         } else {
           window.cancelAnimationFrame(frame);
@@ -323,7 +331,6 @@ export const LineWaves = ({
     visibilityObserver.observe(container);
     document.addEventListener('visibilitychange', onVisibilityChange);
     resize();
-    restart();
 
     return (): void => {
       window.cancelAnimationFrame(frame);
@@ -336,6 +343,7 @@ export const LineWaves = ({
     color,
     highlightColor,
     intro,
+    isActive,
     isIntroActive,
     lineCount,
     lineWidth,

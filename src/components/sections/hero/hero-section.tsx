@@ -13,7 +13,13 @@ import { HeroBackground } from '@/components/sections/hero/background/hero-backg
 import { HeroContent } from '@/components/sections/hero/introduction/hero-content';
 import { HeroScrollIndicator } from '@/components/sections/hero/introduction/hero-scroll-indicator';
 
-export const HeroSection = (): ReactElement => {
+interface HeroSectionProps {
+  backgroundActive: boolean;
+}
+
+export const HeroSection = ({
+  backgroundActive,
+}: HeroSectionProps): ReactElement => {
   const { t } = useTranslation();
   const { isDarkTheme } = useTheme();
 
@@ -22,7 +28,7 @@ export const HeroSection = (): ReactElement => {
       id={sections.home.id}
       className="relative box-border h-dvh overflow-hidden border-b border-[#191919] bg-white dark:border-b-0 dark:bg-black"
     >
-      <HeroBackground isDarkTheme={isDarkTheme} />
+      <HeroBackground isDarkTheme={isDarkTheme} isActive={backgroundActive} />
       <div className="pointer-events-auto absolute bottom-8 left-8 z-20 flex flex-col gap-3">
         <SocialNetworks className="flex-col gap-3" iconClassName="size-6" />
         <Tooltip>
