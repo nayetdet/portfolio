@@ -6,6 +6,11 @@ import type { TechStack } from '@/types/portfolio/tech-stack/tech-stack';
 import type { Trajectory } from '@/types/portfolio/trajectory/trajectory';
 import type { Language } from '@/stores/language-store';
 
+const loadTechStack = (): Promise<TechStack> =>
+  import('@/data/portfolio/common/tech-stack').then(
+    ({ techStack }) => techStack,
+  );
+
 const portfolioLoaders = {
   about: {
     'en-US': () =>
@@ -13,16 +18,7 @@ const portfolioLoaders = {
     'pt-BR': () =>
       import('@/data/portfolio/pt-br/about').then(({ about }) => about),
   },
-  'tech-stack': {
-    'en-US': () =>
-      import('@/data/portfolio/common/tech-stack').then(
-        ({ techStack }) => techStack,
-      ),
-    'pt-BR': () =>
-      import('@/data/portfolio/common/tech-stack').then(
-        ({ techStack }) => techStack,
-      ),
-  },
+  'tech-stack': { 'en-US': loadTechStack, 'pt-BR': loadTechStack },
   trajectory: {
     'en-US': () =>
       import('@/data/portfolio/en-us/trajectory').then(
@@ -58,7 +54,8 @@ export function usePortfolio(
   section: keyof typeof portfolioLoaders,
 ): About | TechStack | Trajectory | Projects {
   const language: Language = useDeferredValue(useLanguage().language);
-  const cacheKey = `${section}:${language}`;
+  const cacheKey =
+    section === 'tech-stack' ? section : `${section}:${language}`;
   const sectionDataPromise: ReturnType<
     (typeof portfolioLoaders)[keyof typeof portfolioLoaders][Language]
   > = portfolioPromises.get(cacheKey) ?? portfolioLoaders[section][language]();

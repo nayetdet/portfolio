@@ -15,12 +15,8 @@ interface LineWavesProps {
   shimmerIntensity?: number;
   lineIntensityVariation?: number;
   waveAmplitudeVariation?: number;
-  edgeFade?: number;
   speed?: number;
-  intro?: boolean;
-  isIntroActive?: boolean;
   isActive?: boolean;
-  onReady?: (isReady: boolean) => void;
   className?: string;
   style?: CSSProperties;
 }
@@ -56,12 +52,8 @@ export const LineWaves = ({
   shimmerIntensity = 1,
   lineIntensityVariation = 0,
   waveAmplitudeVariation = 0,
-  edgeFade = 0,
   speed = 0.22,
-  intro = false,
-  isIntroActive = true,
   isActive = true,
-  onReady,
   className,
   style,
 }: LineWavesProps): ReactElement => {
@@ -97,7 +89,6 @@ export const LineWaves = ({
     let height: number = 0;
     let frame: number = 0;
     let startedAt: number | undefined;
-    const introStartedAt: number = performance.now();
     let isVisible: boolean = false;
     let isDocumentVisible: boolean = !document.hidden;
     let lastDrawAt: number | undefined;
@@ -168,13 +159,6 @@ export const LineWaves = ({
         ? 0
         : ((time - (startedAt ?? time)) / 1000) * speed;
 
-      const introOpacity: number =
-        !intro || prefersReducedMotion
-          ? 1
-          : isIntroActive
-            ? Math.min(1, Math.max(0, (time - introStartedAt) / 900))
-            : 0;
-
       const spacing: number = height / (lineCount - 1);
       const shimmerCenter: number = Math.sin(elapsed * 0.55) * 0.16;
       for (let point = 0; point < sharedWave.length; point += 1) {
@@ -211,8 +195,7 @@ export const LineWaves = ({
         const intensity: number =
           (baseIntensity + shimmerOpacity * (1 - baseIntensity)) *
           lineIntensity *
-          opacity *
-          introOpacity;
+          opacity;
 
         const phaseA: number = elapsed * 2.2 + index * 0.23;
         const sinPhaseA: number = Math.sin(phaseA);
@@ -249,31 +232,6 @@ export const LineWaves = ({
 
         context.stroke();
       }
-
-      if (edgeFade > 0) {
-        const fadeSize: number = Math.min(Math.max(edgeFade, 0), 0.5);
-        const edgeGradient: CanvasGradient = context.createLinearGradient(
-          0,
-          0,
-          width,
-          0,
-        );
-
-        edgeGradient.addColorStop(0, 'rgb(0 0 0 / 0)');
-        edgeGradient.addColorStop(fadeSize * 0.4, 'rgb(0 0 0 / 0.12)');
-        edgeGradient.addColorStop(fadeSize * 0.75, 'rgb(0 0 0 / 0.7)');
-        edgeGradient.addColorStop(fadeSize, 'rgb(0 0 0 / 1)');
-        edgeGradient.addColorStop(1 - fadeSize, 'rgb(0 0 0 / 1)');
-        edgeGradient.addColorStop(1 - fadeSize * 0.75, 'rgb(0 0 0 / 0.7)');
-        edgeGradient.addColorStop(1 - fadeSize * 0.4, 'rgb(0 0 0 / 0.12)');
-        edgeGradient.addColorStop(1, 'rgb(0 0 0 / 0)');
-
-        context.save();
-        context.globalCompositeOperation = 'destination-in';
-        context.fillStyle = edgeGradient;
-        context.fillRect(0, 0, width, height);
-        context.restore();
-      }
     };
 
     const canAnimate = (): boolean =>
@@ -298,8 +256,6 @@ export const LineWaves = ({
         draw(lastDrawAt);
         needsDraw = false;
       }
-
-      onReady?.(true);
 
       if (canAnimate()) {
         frame = window.requestAnimationFrame(animate);
@@ -347,16 +303,12 @@ export const LineWaves = ({
   }, [
     baseIntensity,
     color,
-    edgeFade,
     highlightColor,
-    intro,
     isActive,
-    isIntroActive,
     lineCount,
     lineIntensityVariation,
     lineWidth,
     opacity,
-    onReady,
     shimmerIntensity,
     speed,
     waveAmplitudeVariation,
