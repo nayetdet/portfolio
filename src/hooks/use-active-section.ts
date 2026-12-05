@@ -11,6 +11,8 @@ export interface UseActiveSectionReturn {
   activeTargetId: SectionId | SubsectionId;
 }
 
+const orderedSections: Section[] = Object.values(sections);
+
 export const useActiveSection = (): UseActiveSectionReturn => {
   const [activeSection, setActiveSection] = useState<UseActiveSectionReturn>({
     activeSectionId: sections.home.id,
@@ -19,29 +21,29 @@ export const useActiveSection = (): UseActiveSectionReturn => {
 
   useEffect((): (() => void) => {
     let timer: number | undefined;
+    let lastSectionId: SectionId = sections.home.id;
+    let lastTargetId: SectionId | SubsectionId = sections.home.id;
     const updateActiveSection = (): void => {
+      const activationLine = window.innerHeight * 0.35;
       const section: Section =
-        (Object.values(sections) as Section[]).findLast(
+        orderedSections.findLast(
           ({ id }) =>
             (document.getElementById(id)?.getBoundingClientRect().top ??
-              Infinity) <=
-            window.innerHeight * 0.35,
+              Infinity) <= activationLine,
         ) ?? (sections.home as Section);
 
       const activeTargetId =
         Object.values(section.subsections ?? {}).findLast(
           ({ id }) =>
             (document.getElementById(id)?.getBoundingClientRect().top ??
-              Infinity) <=
-            window.innerHeight * 0.35,
+              Infinity) <= activationLine,
         )?.id ?? section.id;
 
-      setActiveSection((current: UseActiveSectionReturn) => {
-        return current.activeSectionId === section.id &&
-          current.activeTargetId === activeTargetId
-          ? current
-          : { activeSectionId: section.id, activeTargetId };
-      });
+      if (lastSectionId !== section.id || lastTargetId !== activeTargetId) {
+        lastSectionId = section.id;
+        lastTargetId = activeTargetId;
+        setActiveSection({ activeSectionId: section.id, activeTargetId });
+      }
     };
 
     const handleViewportChange = (): void => {
