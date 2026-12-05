@@ -1,4 +1,17 @@
-import { ScrollSmoother } from 'gsap/ScrollSmoother';
+import type { ScrollSmoother } from 'gsap/ScrollSmoother';
+
+export const SMOOTH_SCROLL_UPDATE = 'portfolio:smooth-scroll-update';
+
+let scrollSmoother: ScrollSmoother | undefined;
+
+export const getScrollSmoother = (): ScrollSmoother | undefined =>
+  scrollSmoother;
+
+export const setScrollSmoother = (
+  smoother: ScrollSmoother | undefined,
+): void => {
+  scrollSmoother = smoother;
+};
 
 export const scrollTo = (targetId: string): void => {
   const target = document.getElementById(targetId);
@@ -17,7 +30,7 @@ export const scrollTo = (targetId: string): void => {
     return;
   }
 
-  const smoother = ScrollSmoother.get();
+  const smoother = getScrollSmoother();
   if (smoother) {
     smoother.scrollTo(
       target,

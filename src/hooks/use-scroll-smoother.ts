@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ScrollSmoother } from 'gsap/ScrollSmoother';
-
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+import {
+  getScrollSmoother,
+  setScrollSmoother,
+  SMOOTH_SCROLL_UPDATE,
+} from '@/utils/scroll';
 
 export const useScrollSmoother = (): void => {
   useEffect((): (() => void) | undefined => {
@@ -11,27 +12,49 @@ export const useScrollSmoother = (): void => {
       return undefined;
     }
 
-    const createSmoother = (): void => {
-      ScrollSmoother.create({
-        wrapper: '#smooth-wrapper',
-        content: '#smooth-content',
-        smooth: 1.5,
-      });
-    };
+    let cancelled = false;
+    const updateEvent = new Event(SMOOTH_SCROLL_UPDATE);
 
-    const useIdleCallback: boolean = 'requestIdleCallback' in window;
-    const scheduled: number = useIdleCallback
-      ? window.requestIdleCallback(createSmoother, { timeout: 1000 })
-      : window.setTimeout(createSmoother, 250);
+    const createSmoother = async (): Promise<void> => {
+      const [{ ScrollTrigger }, { ScrollSmoother }] = await Promise.all([
+        import('gsap/ScrollTrigger'),
+        import('gsap/ScrollSmoother'),
+      ]);
 
-    return (): void => {
-      if (useIdleCallback) {
-        window.cancelIdleCallback(scheduled);
-      } else {
-        window.clearTimeout(scheduled);
+      if (cancelled) {
+        return;
       }
 
-      ScrollSmoother.get()?.kill();
+      gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+      setScrollSmoother(
+        ScrollSmoother.create({
+          wrapper: '#smooth-wrapper',
+          content: '#smooth-content',
+          smooth: 1.5,
+          onUpdate: (): void => {
+            window.dispatchEvent(updateEvent);
+          },
+        }),
+      );
+    };
+
+    const scheduled: number =
+      'requestIdleCallback' in window
+        ? window.requestIdleCallback(() => void createSmoother(), {
+            timeout: 1000,
+          })
+        : globalThis.setTimeout(() => void createSmoother(), 250);
+
+    return (): void => {
+      cancelled = true;
+      if ('requestIdleCallback' in window) {
+        window.cancelIdleCallback(scheduled);
+      } else {
+        globalThis.clearTimeout(scheduled);
+      }
+
+      getScrollSmoother()?.kill();
+      setScrollSmoother(undefined);
     };
   }, []);
 };

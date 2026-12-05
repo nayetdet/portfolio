@@ -7,7 +7,7 @@ import { usePortfolio } from '@/hooks/use-portfolio';
 import type { Project } from '@/types/portfolio/projects/project';
 import type { Projects } from '@/types/portfolio/projects/projects';
 import { useScrollReveal } from '@/hooks/use-scroll-reveal';
-import { ScrollSmoother } from 'gsap/ScrollSmoother';
+import { getScrollSmoother } from '@/utils/scroll';
 
 const INITIAL_PROJECT_COUNT = 2;
 
@@ -71,7 +71,7 @@ export const ProjectsSection = (): ReactElement => {
                 type="button"
                 onClick={(event: MouseEvent<HTMLButtonElement>): void => {
                   showMoreScrollPosition.current =
-                    ScrollSmoother.get()?.offset(
+                    getScrollSmoother()?.offset(
                       event.currentTarget,
                       'center center',
                       true,
@@ -91,7 +91,7 @@ export const ProjectsSection = (): ReactElement => {
             <button
               type="button"
               onClick={(): void => {
-                const smoother = ScrollSmoother.get();
+                const smoother = getScrollSmoother();
 
                 if (smoother) {
                   smoother.scrollTo(showMoreScrollPosition.current, true);

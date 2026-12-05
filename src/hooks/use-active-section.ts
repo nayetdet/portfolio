@@ -5,6 +5,7 @@ import {
   type SectionId,
   type SubsectionId,
 } from '@/constants/sections';
+import { SMOOTH_SCROLL_UPDATE } from '@/utils/scroll';
 
 export interface UseActiveSectionReturn {
   activeSectionId: SectionId;
@@ -57,11 +58,13 @@ export const useActiveSection = (): UseActiveSectionReturn => {
 
     updateActiveSection();
     window.addEventListener('scroll', handleViewportChange, { passive: true });
+    window.addEventListener(SMOOTH_SCROLL_UPDATE, handleViewportChange);
     window.addEventListener('resize', handleViewportChange);
 
     return (): void => {
       window.clearTimeout(timer);
       window.removeEventListener('scroll', handleViewportChange);
+      window.removeEventListener(SMOOTH_SCROLL_UPDATE, handleViewportChange);
       window.removeEventListener('resize', handleViewportChange);
     };
   }, []);
