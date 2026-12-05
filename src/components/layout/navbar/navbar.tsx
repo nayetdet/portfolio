@@ -67,34 +67,37 @@ export const Navbar = (): ReactElement => {
           }}
         >
           <div className="flex size-full items-center justify-center px-6 md:px-6 lg:px-10">
-            <div className="hidden shrink-0 items-center gap-4 md:flex lg:gap-6">
-              <NavbarItems
-                items={items}
-                activeSectionId={activeSectionId}
-                activeTargetId={activeTargetId}
-                onNavigate={navigateTo}
-                variant="desktop"
-              />
-              <span
-                className="h-4 w-px shrink-0 self-center bg-gray-400/80 dark:bg-gray-500"
-                aria-hidden="true"
-              />
-              <div className="flex items-center gap-6">
-                <LanguageToggle />
-                <ThemeToggle />
-              </div>
-            </div>
-            <div className="flex w-full items-center justify-between md:hidden">
-              <Logo />
-              <div className="flex items-center gap-2">
-                <LanguageToggle />
-                <ThemeToggle />
-                <NavbarMenuToggle
-                  isOpen={isMenuOpen}
-                  onClick={(): void => setIsMenuOpen(true)}
+            {!isMobile ? (
+              <div className="hidden shrink-0 items-center gap-4 md:flex lg:gap-6">
+                <NavbarItems
+                  items={items}
+                  activeSectionId={activeSectionId}
+                  activeTargetId={activeTargetId}
+                  onNavigate={navigateTo}
+                  variant="desktop"
                 />
+                <span
+                  className="h-4 w-px shrink-0 self-center bg-gray-400/80 dark:bg-gray-500"
+                  aria-hidden="true"
+                />
+                <div className="flex items-center gap-6">
+                  <LanguageToggle />
+                  <ThemeToggle />
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="flex w-full items-center justify-between md:hidden">
+                <Logo />
+                <div className="flex items-center gap-2">
+                  <LanguageToggle />
+                  <ThemeToggle />
+                  <NavbarMenuToggle
+                    isOpen={isMenuOpen}
+                    onClick={(): void => setIsMenuOpen(true)}
+                  />
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </nav>
