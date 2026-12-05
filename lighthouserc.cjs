@@ -22,6 +22,7 @@ module.exports = {
         'categories:accessibility': ['error', { minScore: 0.95 }],
         'categories:best-practices': ['error', { minScore: 0.95 }],
         'categories:seo': ['error', { minScore: 0.95 }],
+        'heading-order': ['error', { minScore: 1 }],
       },
     },
     upload: { target: 'filesystem', outputDir: '.lighthouseci' },

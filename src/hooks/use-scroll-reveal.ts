@@ -2,6 +2,7 @@ import { useLayoutEffect, type RefObject } from 'react';
 import gsap from 'gsap';
 
 interface ScrollRevealOptions {
+  opacityOnly?: boolean;
   scale?: number;
   stagger?: number;
   y?: number;
@@ -10,7 +11,12 @@ interface ScrollRevealOptions {
 export const useScrollReveal = (
   scope: RefObject<HTMLElement | null>,
   selector: string,
-  { scale = 1, stagger = 0.075, y = 14 }: ScrollRevealOptions = {},
+  {
+    opacityOnly = false,
+    scale = 1,
+    stagger = 0.075,
+    y = 14,
+  }: ScrollRevealOptions = {},
 ): void => {
   useLayoutEffect((): (() => void) | undefined => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -26,6 +32,7 @@ export const useScrollReveal = (
       return undefined;
     }
 
+    const alphaProperty = opacityOnly ? 'opacity' : 'autoAlpha';
     const observer = new IntersectionObserver(
       (entries: IntersectionObserverEntry[]): void => {
         if (!entries[0]?.isIntersecting) {
@@ -33,7 +40,7 @@ export const useScrollReveal = (
         }
 
         gsap.to(elements, {
-          autoAlpha: 1,
+          [alphaProperty]: 1,
           duration: 0.85,
           ease: 'power3.out',
           stagger,
@@ -46,7 +53,7 @@ export const useScrollReveal = (
       { rootMargin: '0px 0px -12%' },
     );
 
-    gsap.set(elements, { autoAlpha: 0, scale, y, transition: 'none' });
+    gsap.set(elements, { [alphaProperty]: 0, scale, y, transition: 'none' });
     observer.observe(root);
 
     return (): void => {
@@ -56,7 +63,7 @@ export const useScrollReveal = (
         clearProps: 'transform,opacity,visibility,transition',
       });
     };
-  }, [scale, scope, selector, stagger, y]);
+  }, [opacityOnly, scale, scope, selector, stagger, y]);
 };
 
 export default useScrollReveal;

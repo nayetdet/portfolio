@@ -12,9 +12,9 @@ export const EducationTimeline = (): ReactElement => {
 
   return (
     <div className="mb-[clamp(3.5rem,5vw,5rem)]">
-      <h5 className="mb-9 text-[clamp(1.5rem,2.1vw,2rem)] leading-[1.1] font-semibold tracking-[-0.04em] text-[#191919] dark:text-white">
+      <h3 className="mb-9 text-[clamp(1.5rem,2.1vw,2rem)] leading-[1.1] font-semibold tracking-[-0.04em] text-[#191919] dark:text-white">
         {t('about.education')}
-      </h5>
+      </h3>
       <Timeline
         extendLastLine
         items={entries.map((entry): TimelineItem => {
@@ -36,13 +36,13 @@ export const EducationTimeline = (): ReactElement => {
                     {entry.endDate ? formatDate(entry.endDate) : endDate}
                   </span>
                 </time>
-                <h6 className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-3 text-[clamp(1.5rem,2.1vw,2rem)] leading-[1.1] font-semibold tracking-[-0.04em] text-[#191919] dark:text-white">
+                <h4 className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-3 text-[clamp(1.5rem,2.1vw,2rem)] leading-[1.1] font-semibold tracking-[-0.04em] text-[#191919] dark:text-white">
                   <Building2
                     aria-hidden="true"
                     className="size-5 justify-self-center text-[#191919] dark:text-white"
                   />
                   <span>{entry.institution}</span>
-                </h6>
+                </h4>
                 <p className="mt-3 grid grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-3 text-[clamp(1.0625rem,1.15vw,1.1875rem)]/[1.6] font-normal tracking-[-0.015em] text-[#525252] dark:text-gray-300">
                   <GraduationCap
                     aria-hidden="true"

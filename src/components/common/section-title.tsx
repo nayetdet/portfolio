@@ -14,6 +14,7 @@ export const SectionTitle = ({
   const titleRef = useRef<HTMLDivElement>(null);
 
   useScrollReveal(titleRef, '[data-section-title-reveal]', {
+    opacityOnly: true,
     stagger: 0.08,
     y: 18,
   });
