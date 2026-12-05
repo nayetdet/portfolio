@@ -21,11 +21,11 @@ const items: Trajectory['items'] = [
   },
   {
     name: 'Núcleo de Visão Computacional e Engenharia (NUVEN)',
-    position: 'Desenvolvedor Backend com foco em Dados',
+    position: 'Desenvolvedor Backend',
     startDate: '2025-07',
     endDate: '2026-09',
     summary:
-      'Atuei no backend de uma plataforma de inteligência para redes sociais, desenvolvendo a ingestão e sincronização de publicações de diferentes fontes, classificação e processamento de eventos com Kafka. Também contribuí para build e deploy com Docker Compose e GitHub Actions em múltiplos ambientes.',
+      'Atuei no backend de uma plataforma de inteligência para redes sociais, construindo fluxos que transformam publicações de diferentes fontes em dados estruturados para classificação e análise.',
     techStack: [
       techStacks.python,
       techStacks.fastApi,
@@ -41,7 +41,7 @@ const items: Trajectory['items'] = [
     startDate: '2025-10',
     endDate: '2026-03',
     summary:
-      'Desenvolvimento de APIs para uma plataforma que previa quando veículos precisavam reabastecer, com base em dados de uso e consumo. Atuei nos serviços de ingestão, processamento e predição.',
+      'Atuei no desenvolvimento de uma solução backend orientada a dados, composta por microsserviços de ingestão, processamento e predição.',
     techStack: [
       techStacks.python,
       techStacks.fastApi,
@@ -55,7 +55,7 @@ const items: Trajectory['items'] = [
     startDate: '2025-04',
     endDate: '2025-09',
     summary:
-      'Desenvolvimento do Integra-MEC, plataforma de gestão acadêmica da SETEC/MEC. Implementei a camada de identidade e acesso com Keycloak e a geração de relatórios para os fluxos administrativos.',
+      'Atuei na evolução do Integra-MEC, sistema administrativo da SETEC/MEC, com foco em segurança, regras de negócio e fluxos internos.',
     techStack: [
       techStacks.java,
       techStacks.springBoot,
@@ -72,7 +72,7 @@ const items: Trajectory['items'] = [
     startDate: '2024-10',
     endDate: '2025-05',
     summary:
-      'Desenvolvimento de sistemas institucionais usados por servidores e setores do campus, incluindo a Intranet e o SysChaves. Atuei no backend com C#, criando e mantendo APIs e funcionalidades para esses sistemas.',
+      'Atuei na evolução de sistemas internos em C#/.NET, APIs REST e arquitetura de monólito modular.',
     techStack: [
       techStacks.csharp,
       techStacks.dotnetCore,

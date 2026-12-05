@@ -21,11 +21,11 @@ const items: Trajectory['items'] = [
   },
   {
     name: 'Computer Vision and Engineering Center (NUVEN)',
-    position: 'Backend Developer focused on Data',
+    position: 'Backend Developer',
     startDate: '2025-07',
     endDate: '2026-09',
     summary:
-      'Worked on the backend of a social-media intelligence platform, building ingestion and synchronization for posts from multiple sources, classification, and Kafka event processing. I also contributed to builds and deployments with Docker Compose and GitHub Actions across multiple environments.',
+      'Worked on the backend of a social-media intelligence platform, building data flows that turn posts from multiple sources into structured data for classification and analysis.',
     techStack: [
       techStacks.python,
       techStacks.fastApi,
@@ -41,7 +41,7 @@ const items: Trajectory['items'] = [
     startDate: '2025-10',
     endDate: '2026-03',
     summary:
-      'Developed APIs for a platform that predicted when vehicles needed refueling based on usage and fuel consumption data. I worked on the ingestion, processing, and prediction services.',
+      'Contributed to the development of a data-driven backend solution with microservices for ingestion, processing, and prediction.',
     techStack: [
       techStacks.python,
       techStacks.fastApi,
@@ -55,7 +55,7 @@ const items: Trajectory['items'] = [
     startDate: '2025-04',
     endDate: '2025-09',
     summary:
-      'Developed Integra-MEC, SETEC/MEC’s academic management platform. I implemented its identity and access layer with Keycloak and report generation for administrative workflows.',
+      'Contributed to the evolution of Integra-MEC, SETEC/MEC’s administrative system, focusing on security, business rules, and internal workflows.',
     techStack: [
       techStacks.java,
       techStacks.springBoot,
@@ -72,7 +72,7 @@ const items: Trajectory['items'] = [
     startDate: '2024-10',
     endDate: '2025-05',
     summary:
-      'Developed institutional systems used by campus staff and departments, including Intranet and SysChaves. I worked on the backend in C#, building and maintaining APIs and features for these systems.',
+      'Contributed to the evolution of internal systems in C#/.NET, REST APIs, and a modular monolith architecture.',
     techStack: [
       techStacks.csharp,
       techStacks.dotnetCore,
