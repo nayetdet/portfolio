@@ -29,7 +29,7 @@ const MAX_PIXEL_RATIO = 1.5;
 const OVERFLOW_LINES = 8;
 const FRAME_INTERVAL = 1000 / 30;
 
-const hexToRgba = (color: string, opacity: number): string => {
+const hexToRgb = (color: string): string => {
   const value: string = color.replace('#', '');
   const normalized: string =
     value.length === 3
@@ -43,7 +43,7 @@ const hexToRgba = (color: string, opacity: number): string => {
   const green: number = Number.parseInt(normalized.slice(2, 4), 16);
   const blue: number = Number.parseInt(normalized.slice(4, 6), 16);
 
-  return `rgb(${red} ${green} ${blue} / ${opacity})`;
+  return `${red} ${green} ${blue}`;
 };
 
 export const LineWaves = ({
@@ -85,6 +85,9 @@ export const LineWaves = ({
     if (!context) {
       return undefined;
     }
+
+    const baseRgb = hexToRgb(color);
+    const highlightRgb = hexToRgb(highlightColor);
 
     const prefersReducedMotion: boolean = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
@@ -219,10 +222,8 @@ export const LineWaves = ({
         const cosPhaseB: number = Math.cos(phaseB);
 
         context.beginPath();
-        context.strokeStyle = hexToRgba(
-          shimmerOpacity > 0.38 ? highlightColor : color,
-          intensity,
-        );
+        const strokeRgb = shimmerOpacity > 0.38 ? highlightRgb : baseRgb;
+        context.strokeStyle = `rgb(${strokeRgb} / ${intensity})`;
 
         for (let point = 0; point < sharedWave.length; point += 1) {
           const x: number = xPositions[point]!;
