@@ -4,9 +4,10 @@ import { Card } from '@/components/ui/card';
 import { ProjectCardGallery } from '@/components/sections/projects/card/project-card-gallery';
 import { ProjectCardInfo } from '@/components/sections/projects/card/project-card-info';
 import type { TechStackItem } from '@/types/portfolio/tech-stack/tech-stack-item';
+import type { ProjectImage } from '@/types/portfolio/projects/project';
 
 interface ProjectCardProps {
-  images: string[];
+  images: ProjectImage[];
   title: string;
   description: string;
   tags: TechStackItem[];

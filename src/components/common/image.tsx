@@ -11,6 +11,8 @@ import { cn } from '@/lib/utils';
 
 interface ImageProps {
   src: string;
+  srcSet?: string;
+  sizes?: string;
   alt: string;
   className: string;
   buttonClassName?: string;
@@ -19,6 +21,8 @@ interface ImageProps {
 
 export const Image = ({
   src,
+  srcSet,
+  sizes,
   alt,
   className,
   buttonClassName = '',
@@ -46,6 +50,8 @@ export const Image = ({
       )}
       <img
         src={src}
+        srcSet={srcSet}
+        sizes={sizes}
         alt={alt}
         loading="lazy"
         decoding="async"

@@ -7,7 +7,14 @@ import { fileURLToPath } from 'node:url';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
-    imagetools({ defaultDirectives: new URLSearchParams({ format: 'webp' }) }),
+    imagetools({
+      defaultDirectives: (url) =>
+        new URLSearchParams(
+          url.searchParams.has('projectImage')
+            ? { format: 'webp', w: '480;800;1100;99999', as: 'img' }
+            : { format: 'webp' },
+        ),
+    }),
     react(),
     tailwindcss(),
   ],

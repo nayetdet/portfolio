@@ -9,9 +9,10 @@ import {
   type CarouselApi,
 } from '@/components/ui/carousel';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import type { ProjectImage } from '@/types/portfolio/projects/project';
 
 interface ProjectCardGalleryProps {
-  images: string[];
+  images: ProjectImage[];
   title: string;
   previousSlideLabel: string;
   nextSlideLabel: string;
@@ -42,9 +43,11 @@ export const ProjectCardGallery = ({
     >
       <CarouselContent className="ml-0 h-56 sm:h-64">
         {images.map((image, index): ReactElement => (
-          <CarouselItem key={image} className="pl-0">
+          <CarouselItem key={image.src} className="pl-0">
             <Image
-              src={image}
+              src={image.src}
+              srcSet={image.srcset}
+              sizes="(min-width: 80rem) 544px, (min-width: 48rem) 45vw, 90vw"
               alt={`${title} ${index + 1}`}
               onExpand={() => setOpenImage(index)}
               buttonClassName={`size-full ${images.length > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'}`}
@@ -102,11 +105,18 @@ export const ProjectCardGallery = ({
             >
               <CarouselContent className="ml-0">
                 {images.map((image, index): ReactElement => (
-                  <CarouselItem key={image} className="pl-0">
+                  <CarouselItem key={image.src} className="pl-0">
                     <img
-                      src={image}
+                      src={image.src}
                       alt={`${title} ${index + 1}`}
-                      loading={index === openImage ? 'eager' : 'lazy'}
+                      loading={
+                        index === openImage ||
+                        index === (openImage + 1) % images.length ||
+                        index ===
+                          (openImage - 1 + images.length) % images.length
+                          ? 'eager'
+                          : 'lazy'
+                      }
                       decoding="async"
                       draggable={false}
                       className={`mx-auto max-h-[90dvh] max-w-full object-contain select-none [-webkit-touch-callout:none] [-webkit-user-select:none] ${images.length > 1 ? 'cursor-grab active:cursor-grabbing' : ''}`}
