@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from 'react';
+import { useCallback, useRef, useState, type ReactElement } from 'react';
 import { Image } from '@/components/common/image';
 import {
   Carousel,
@@ -24,7 +24,10 @@ export const ProjectCardGallery = ({
   nextSlideLabel,
 }: ProjectCardGalleryProps): ReactElement | null => {
   const [openImage, setOpenImage] = useState<number | null>(null);
-  const [previewCarousel, setPreviewCarousel] = useState<CarouselApi>();
+  const previewCarousel = useRef<CarouselApi>(undefined);
+  const setPreviewCarousel = useCallback((api: CarouselApi): void => {
+    previewCarousel.current = api;
+  }, []);
 
   if (images.length === 0) {
     return null;
@@ -90,7 +93,9 @@ export const ProjectCardGallery = ({
               data-project-gallery
               opts={{ loop: true, startIndex: openImage }}
               onSlideChange={(dialogApi): void =>
-                previewCarousel?.scrollTo(dialogApi.selectedScrollSnap())
+                previewCarousel.current?.scrollTo(
+                  dialogApi.selectedScrollSnap(),
+                )
               }
               className="w-full max-w-[92vw]"
               aria-label={`${title} gallery`}
@@ -101,6 +106,8 @@ export const ProjectCardGallery = ({
                     <img
                       src={image}
                       alt={`${title} ${index + 1}`}
+                      loading={index === openImage ? 'eager' : 'lazy'}
+                      decoding="async"
                       draggable={false}
                       className={`mx-auto max-h-[90dvh] max-w-full object-contain select-none [-webkit-touch-callout:none] [-webkit-user-select:none] ${images.length > 1 ? 'cursor-grab active:cursor-grabbing' : ''}`}
                     />
