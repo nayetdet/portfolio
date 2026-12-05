@@ -99,6 +99,7 @@ export const LineWaves = ({
     let isDocumentVisible: boolean = !document.hidden;
     let lastDrawAt: number | undefined;
     let hasCanvasSize: boolean = false;
+    let needsDraw: boolean = true;
     let sharedWave: Float64Array = new Float64Array();
     let xPositions: Float64Array = new Float64Array();
     let horizontalPositions: Float64Array = new Float64Array();
@@ -151,6 +152,7 @@ export const LineWaves = ({
       canvas.height = canvasHeight;
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
       hasCanvasSize = true;
+      needsDraw = true;
       return true;
     };
 
@@ -290,8 +292,11 @@ export const LineWaves = ({
 
     const restart = (): void => {
       window.cancelAnimationFrame(frame);
-      draw(performance.now());
-      lastDrawAt = performance.now();
+      if (needsDraw || (!prefersReducedMotion && speed > 0)) {
+        lastDrawAt = performance.now();
+        draw(lastDrawAt);
+        needsDraw = false;
+      }
 
       onReady?.(true);
 
@@ -341,15 +346,19 @@ export const LineWaves = ({
   }, [
     baseIntensity,
     color,
+    edgeFade,
     highlightColor,
     intro,
     isActive,
     isIntroActive,
     lineCount,
+    lineIntensityVariation,
     lineWidth,
     opacity,
     onReady,
+    shimmerIntensity,
     speed,
+    waveAmplitudeVariation,
   ]);
 
   return (
